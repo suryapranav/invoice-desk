@@ -1,0 +1,7 @@
+<div class="scroll"><table class="list"><thead><tr><th>Invoice</th><th>Vendor</th><th class="num">Total</th><th>Decision</th><th>Reason</th><th>Handled by</th></tr></thead><tbody>
+{% for r in runs %}{% set d = r.reading or {} %}
+<tr><td><a href="/runs/{{ r.id }}">{{ d.invoice_number or r.filename }}</a></td><td>{{ (r.outcome.vendor.name if r.outcome and r.outcome.vendor) or d.vendor_name or "" }}</td><td class="num">{% if d.total %}{{ d.total|rupees }}{% endif %}</td>
+<td>{% if r.status == "running" %}Running{% elif r.status == "failed" %}Not finished{% else %}<span class="chip {{ r.decision }}">{{ WORDS[r.decision] }}</span>{% endif %}</td>
+<td>{% set bad = (r.outcome.results if r.outcome else [])|selectattr("status","equalto","fail")|list %}{% if bad %}{% for x in bad %}{{ PROBLEMS[x.rule] }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% elif r.decision == "approve" %}None{% elif not r.outcome and r.status == "waiting" %}Not read by AI{% endif %}</td>
+<td>{% if r.status == "waiting" %}Waiting for a person{% elif r.status == "done" %}{{ "A person helped" if r.touched else "Rules alone" }}{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>

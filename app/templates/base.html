@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Invoice Desk{% endblock %}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='9' width='26' height='14' rx='2' fill='none' stroke='%234a3a8c' stroke-width='3' transform='rotate(-10 16 16)'/></svg>">
+<link rel="stylesheet" href="/static/desk.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="ink" x="-5%" y="-10%" width="110%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/>
+<feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.6" result="h"/><feComposite in="SourceGraphic" in2="h" operator="in"/></filter></svg>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Invoice Desk</a>
+  <nav aria-label="Main">
+    {% for key, url, label in [("new","/","Run an invoice"),("review","/review","Review"),("dashboard","/dashboard","Dashboard"),("records","/records","Records and rules"),("report","/report","Test report")] %}
+    <a href="{{ url }}" {% if tab == key %}aria-current="page"{% endif %}>{{ label }}{% if key == "review" and waiting %} <b class="count">{{ waiting }}</b>{% endif %}</a>
+    {% endfor %}
+  </nav></div></header>
+{% if practice %}<p class="practice">Practice mode is on: test invoices use known answers instead of AI.</p>{% endif %}
+<main class="wrap">{% block main %}{% endblock %}</main>
+<footer class="wrap">{{ BUYER.name }} and every vendor here are made up. Please don't upload real invoices: pages are sent to Google's Gemini to be read.</footer>
+{% block script %}{% endblock %}
+</body></html>

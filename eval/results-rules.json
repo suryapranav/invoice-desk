@@ -1,0 +1,216 @@
+{
+ "how": "Fields taken from the answer sheet",
+ "date": "2026-12-28",
+ "results": [
+  {
+   "id": "01",
+   "got": "approve",
+   "rules": [],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "02",
+   "got": "ask",
+   "rules": [
+    3
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "03",
+   "got": "hold",
+   "rules": [
+    5
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "04",
+   "got": "hold",
+   "rules": [
+    6
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "05",
+   "got": "reject",
+   "rules": [
+    7
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "06",
+   "got": "approve",
+   "rules": [],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "07",
+   "got": "approve",
+   "rules": [],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "08",
+   "got": "hold",
+   "rules": [
+    5
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "09",
+   "got": "ask",
+   "rules": [
+    1
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "10",
+   "got": "ask",
+   "rules": [
+    2
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "11",
+   "got": "hold",
+   "rules": [
+    4
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "12",
+   "got": "hold",
+   "rules": [
+    4
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "13",
+   "got": "ask",
+   "rules": [
+    3
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "14",
+   "got": "hold",
+   "rules": [
+    7
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "15",
+   "got": "approve",
+   "rules": [],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "16",
+   "got": "ask",
+   "rules": [
+    2
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "17",
+   "got": "ask",
+   "rules": [
+    1
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "18",
+   "got": "approve",
+   "rules": [],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "19",
+   "got": "approve",
+   "rules": [],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "20",
+   "got": "hold",
+   "rules": [
+    4
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "21",
+   "got": "approve",
+   "rules": [],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "22",
+   "got": "approve",
+   "rules": [],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "23",
+   "got": "hold",
+   "rules": [
+    7
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "24",
+   "got": "ask",
+   "rules": [
+    1
+   ],
+   "misread": [],
+   "miss": null
+  },
+  {
+   "id": "25",
+   "got": "hold",
+   "rules": [
+    3,
+    6
+   ],
+   "misread": [],
+   "miss": null
+  }
+ ]
+}

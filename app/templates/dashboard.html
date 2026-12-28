@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Dashboard | Invoice Desk{% endblock %}
+{% block main %}
+{% if not any %}<h1>No runs yet</h1><p class="lead">Run the five test invoices and this page fills up with real results.</p>
+<form action="/runs" method="post">{% for i in ["01","02","03","04","05"] %}<input type="hidden" name="sample" value="{{ i }}">{% endfor %}<button class="primary">Run all five</button></form>
+{% else %}
+<h1>{% if stats.total %}{{ stats.alone }} of {{ stats.total }} invoices needed no one{% else %}Working through the first invoices{% endif %}</h1>
+<dl class="figures"><div><dt>Handled by rules alone</dt><dd>{{ stats.share }}%</dd></div><div><dt>Value on hold</dt><dd>{{ stats.held|rupees }}</dd><dd class="sub">{{ stats.held_n }} invoice{{ "s" if stats.held_n != 1 }}</dd></div><div><dt>Value approved</dt><dd>{{ stats.approved|rupees }}</dd><dd class="sub">{{ stats.approved_n }} invoice{{ "s" if stats.approved_n != 1 }}</dd></div></dl>
+<div class="cols dash">
+<section><h2>All runs</h2><p class="filter">{% for k, l in [("","All")] + WORDS.items()|list %}<a href="/dashboard{% if k %}?only={{ k }}{% endif %}" {% if only == k %}aria-current="true"{% endif %}>{{ l }}</a>{% endfor %}</p>
+{% if runs %}{% include "_rows.html" %}{% else %}<p>No invoices with this decision.</p>{% endif %}</section>
+<section><h2>What stops invoices</h2>{% if stats.reasons %}{% set most = stats.reasons[0][1] %}<ul class="reasons">{% for rule, n in stats.reasons %}<li><span>{{ PROBLEMS[rule] }}</span><i style="width:{{ 100*n/most }}%"></i><b>{{ n }}</b></li>{% endfor %}</ul><p class="sub">Includes checks that a person has since cleared.</p>{% else %}<p>Nothing has been stopped yet.</p>{% endif %}</section>
+</div>{% endif %}{% endblock %}
+{% block script %}{% if stats.running %}<script>setTimeout(()=>location.reload(),1200)</script>{% endif %}{% endblock %}

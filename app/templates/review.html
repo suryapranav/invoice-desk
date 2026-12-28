@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Review | Invoice Desk{% endblock %}
+{% block main %}<h1>{% if runs %}{{ runs|length }} invoice{{ "s" if runs|length != 1 }} waiting for you{% else %}Nothing is waiting{% endif %}</h1>
+{% if runs %}<p class="lead">Oldest first. Open one to see the evidence and the single thing it needs.</p>
+<ul class="ledger queue">{% for r in runs %}{% set d = r.reading or {} %}{% set bad = (r.outcome.results if r.outcome else [])|selectattr("status","equalto","fail")|list %}
+<li><a href="/runs/{{ r.id }}"><span class="chip {{ r.decision }}">{{ WORDS[r.decision] }}</span><span><strong>{{ d.vendor_name or r.filename }}{% if d.invoice_number %}, {{ d.invoice_number }}{% endif %}</strong>
+{% for x in bad %}<small>{{ x.says }}</small>{% else %}<small>AI could not read this one. Type the details in.</small>{% endfor %}</span><span class="num">{% if d.total %}{{ d.total|rupees }}{% endif %}</span></a></li>{% endfor %}</ul>
+{% else %}<p class="lead">Invoices land here when a rule needs a person. <a href="/">Run an invoice</a> to see one.</p>{% endif %}{% endblock %}

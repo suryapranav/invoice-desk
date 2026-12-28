@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Test report | Invoice Desk{% endblock %}
+{% macro table(t) %}<div class="scroll"><table class="list"><thead><tr><th>#</th><th>Invoice</th><th>Right answer</th><th>Got</th><th>What happened</th></tr></thead><tbody>
+{% for x in t.rows %}<tr {% if x.miss %}class="miss"{% endif %}><td>{{ x.id|int }}</td><td><strong>{{ x.title }}</strong><small>{{ x.why }}</small></td><td><span class="chip {{ x.decision }}">{{ WORDS[x.decision] }}</span></td><td><span class="chip {{ x.got }}">{{ WORDS[x.got] }}</span></td>
+<td>{% if x.miss %}<b>{{ "Missed because the page was misread." if x.miss == "reading" else "Missed because of a rule." }}</b> {% endif %}{% if x.misread %}{{ x.misread|join("; ") }}{% elif x.flagged %}{% for n in x.flagged %}{{ PROBLEMS[n] }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}All seven rules passed{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endmacro %}
+{% block main %}
+{% if ai %}
+<h1>{{ ai.leaked }} of {{ ai.bad }} bad invoices wrongly approved</h1>
+<p class="lead">{{ ai.how }} on {{ ai.date|day }}. {{ ai.right }} of {{ ai.n }} decisions were right{% if ai.n < size %}, with {{ size - ai.n }} still to run{% endif %}. The right answers were written down before any decision code.</p>
+<dl class="figures"><div><dt>Right decision</dt><dd>{{ ai.right }} of {{ ai.n }}</dd></div><div><dt>Misses caused by reading</dt><dd>{{ ai.by_reading }}</dd></div><div><dt>Misses caused by rules</dt><dd>{{ ai.by_rules }}</dd></div><div><dt>Pages with a misread detail</dt><dd>{{ ai.misread }}</dd></div></dl>
+{{ table(ai) }}
+{% else %}
+<h1>The rules are tested. AI reading is not, yet.</h1>
+<p class="lead">The rules gave the right decision on {{ rules.right }} of {{ rules.n }} invoices when handed a perfect reading of each page. That says nothing about how well AI reads the pages, so the full result will appear here once it has been measured.</p>
+{% endif %}
+{% if rules %}<h2>Rules on their own</h2><p>{{ rules.how }}, so any miss here is a rule that is wrong. {{ rules.right }} of {{ rules.n }} right, and {{ rules.leaked }} of {{ rules.bad }} bad invoices approved. The invoices were made for this project alongside the rules, so expect lower numbers on real ones.</p>{% if not ai %}{{ table(rules) }}{% endif %}{% endif %}
+{% endblock %}

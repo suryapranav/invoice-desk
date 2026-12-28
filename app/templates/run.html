@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ run.filename }} | Invoice Desk{% endblock %}
+{% block main %}
+{% if stale %}<p class="notice" role="status">This invoice had already moved on, so your last click changed nothing. Here is where it stands now.</p>{% endif %}
+{% if problem %}<p class="notice bad" role="alert">{{ problem }}</p>{% endif %}
+<div class="cols run">
+  <figure class="paper"><img src="/runs/{{ run.id }}/page.jpg" alt="The invoice, {{ run.filename }}"><div id="stamp" aria-hidden="true"></div>
+    <figcaption>{{ run.filename }}</figcaption></figure>
+  <div id="panel" aria-live="polite">{% include "_panel.html" %}</div>
+</div>
+{% endblock %}
+{% block script %}<script>
+const panel=document.getElementById('panel'),stamp=document.getElementById('stamp');
+function mark(fresh){const s=panel.querySelector('[data-stamp]');stamp.className='';stamp.textContent='';if(s){stamp.textContent=s.dataset.words;stamp.className='stamp '+s.dataset.stamp+(fresh?' land':'')}}
+let status={{ run.status|tojson }},misses=0;mark(false);
+async function poll(){try{const r=await fetch(location.pathname+'/panel',{cache:'no-store'});if(!r.ok)throw 0;misses=0;status=r.headers.get('X-Run-Status');const h=await r.text();if(h!==panel.dataset.h){panel.innerHTML=h;panel.dataset.h=h}
+ if(status!=='running')return mark(true)}catch(e){if(++misses===8)panel.insertAdjacentHTML('afterbegin','<p class="notice bad">The connection dropped. Trying again.</p>')}
+ setTimeout(poll,misses?1500:250)}
+if(status==='running')poll();
+</script>{% endblock %}

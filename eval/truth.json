@@ -1,0 +1,531 @@
+{
+ "01": {
+  "is_invoice": true,
+  "vendor_name": "Neelkurinji Packaging Pvt Ltd",
+  "vendor_gstin": "29ZZZCN0001A1ZN",
+  "invoice_number": "INV-0431",
+  "invoice_date": "18 Dec 2026",
+  "po_number": "PO-2601",
+  "line_items": [
+   {
+    "description": "Corrugated box, medium",
+    "quantity": "4000",
+    "unit_price": "18",
+    "amount": "72000"
+   },
+   {
+    "description": "Corrugated box, large",
+    "quantity": "1500",
+    "unit_price": "32",
+    "amount": "48000"
+   }
+  ],
+  "subtotal": "120000",
+  "tax": "21600.00",
+  "total": "141600.00",
+  "bank_account": "5010014471126",
+  "bank_ifsc": "TEST0000101"
+ },
+ "02": {
+  "is_invoice": true,
+  "vendor_name": "Copperleaf Logistics",
+  "vendor_gstin": "29ZZZCC0003A1ZW",
+  "invoice_number": "CL-7742",
+  "invoice_date": "20/12/2026",
+  "po_number": null,
+  "line_items": [
+   {
+    "description": "Regional freight, December runs",
+    "quantity": "12",
+    "unit_price": "7000",
+    "amount": "84000"
+   }
+  ],
+  "subtotal": "84000",
+  "tax": "15120.00",
+  "total": "99120.00",
+  "bank_account": "5010034471326",
+  "bank_ifsc": "TEST0000103"
+ },
+ "03": {
+  "is_invoice": true,
+  "vendor_name": "Saffron Loom Textiles",
+  "vendor_gstin": "33ZZZCS0002A1ZS",
+  "invoice_number": "SL/146",
+  "invoice_date": "15-12-2026",
+  "po_number": "PO-2602",
+  "line_items": [
+   {
+    "description": "Curtain fabric, delivery 3",
+    "quantity": "700",
+    "unit_price": "350",
+    "amount": "245000"
+   },
+   {
+    "description": "Cushion covers, delivery 3",
+    "quantity": "1500",
+    "unit_price": "70",
+    "amount": "105000"
+   }
+  ],
+  "subtotal": "350000",
+  "tax": "63000.00",
+  "total": "413000.00",
+  "bank_account": "5010024471226",
+  "bank_ifsc": "TEST0000102"
+ },
+ "04": {
+  "is_invoice": true,
+  "vendor_name": "Banyan Byte IT Services",
+  "vendor_gstin": "27ZZZCB0004A1Z0",
+  "invoice_number": "BB-2291",
+  "invoice_date": "12 Dec 2026",
+  "po_number": "PO-2605",
+  "line_items": [
+   {
+    "description": "Laptop maintenance, December",
+    "quantity": "40",
+    "unit_price": "500",
+    "amount": "20000"
+   }
+  ],
+  "subtotal": "20000",
+  "tax": "3600.00",
+  "total": "23600.00",
+  "bank_account": "918820045517",
+  "bank_ifsc": "TEST0000777"
+ },
+ "05": {
+  "is_invoice": true,
+  "vendor_name": "Neelkurinji Packaging Pvt Ltd",
+  "vendor_gstin": "29ZZZCN0001A1ZN",
+  "invoice_number": "INV0412-R",
+  "invoice_date": "02 Dec 2026",
+  "po_number": "PO-2606",
+  "line_items": [
+   {
+    "description": "Printed tape roll, 48 mm",
+    "quantity": "2000",
+    "unit_price": "30",
+    "amount": "60000"
+   }
+  ],
+  "subtotal": "60000",
+  "tax": "10800.00",
+  "total": "70800.00",
+  "bank_account": "5010014471126",
+  "bank_ifsc": "TEST0000101"
+ },
+ "06": {
+  "is_invoice": true,
+  "vendor_name": "Monsoon Facility Care",
+  "vendor_gstin": "29ZZZCM0005A1ZK",
+  "invoice_number": "MFC-1012",
+  "invoice_date": "28 Dec 2026",
+  "po_number": "PO-2607",
+  "line_items": [
+   {
+    "description": "Store cleaning, monthly service",
+    "quantity": "1",
+    "unit_price": "30000",
+    "amount": "30000"
+   }
+  ],
+  "subtotal": "30000",
+  "tax": "5400.00",
+  "total": "35400.00",
+  "bank_account": "5010054471526",
+  "bank_ifsc": "TEST0000105"
+ },
+ "07": {
+  "is_invoice": true,
+  "vendor_name": "Banyan Byte IT Services",
+  "vendor_gstin": "27ZZZCB0004A1Z0",
+  "invoice_number": "BB-2304",
+  "invoice_date": "14 Dec 2026",
+  "po_number": "PO-2608",
+  "line_items": [
+   {
+    "description": "Billing software licence",
+    "quantity": "24",
+    "unit_price": "21000",
+    "amount": "504000"
+   }
+  ],
+  "subtotal": "504000",
+  "tax": "90720.00",
+  "total": "594720.00",
+  "bank_account": "5010044471426",
+  "bank_ifsc": "TEST0000104"
+ },
+ "08": {
+  "is_invoice": true,
+  "vendor_name": "Banyan Byte IT Services",
+  "vendor_gstin": "27ZZZCB0004A1Z0",
+  "invoice_number": "BB-2310",
+  "invoice_date": "16 Dec 2026",
+  "po_number": "PO-2609",
+  "line_items": [
+   {
+    "description": "Network switch, installed",
+    "quantity": "10",
+    "unit_price": "45000",
+    "amount": "450000"
+   },
+   {
+    "description": "Cabling, per store",
+    "quantity": "2",
+    "unit_price": "27750",
+    "amount": "55500"
+   }
+  ],
+  "subtotal": "505500",
+  "tax": "90990.00",
+  "total": "596490.00",
+  "bank_account": "5010044471426",
+  "bank_ifsc": "TEST0000104"
+ },
+ "09": {
+  "is_invoice": true,
+  "vendor_name": "Copperleaf Logistics",
+  "vendor_gstin": "29ZZZCC0003A1ZW",
+  "invoice_number": null,
+  "invoice_date": "19/12/2026",
+  "po_number": "PO-2603",
+  "line_items": [
+   {
+    "description": "Festive freight, metro lanes",
+    "quantity": "10",
+    "unit_price": "8000",
+    "amount": "80000"
+   }
+  ],
+  "subtotal": "80000",
+  "tax": "14400.00",
+  "total": "94400.00",
+  "bank_account": "5010034471326",
+  "bank_ifsc": "TEST0000103"
+ },
+ "10": {
+  "is_invoice": true,
+  "vendor_name": "Neelkurinji Packaging Pvt Ltd",
+  "vendor_gstin": "29ZZZCN0001A1ZN",
+  "invoice_number": "INV-0436",
+  "invoice_date": "21 Dec 2026",
+  "po_number": "PO-2612",
+  "line_items": [
+   {
+    "description": "Tissue paper, ream",
+    "quantity": "200",
+    "unit_price": "150",
+    "amount": "30000"
+   }
+  ],
+  "subtotal": "30000",
+  "tax": "5400.00",
+  "total": "37400.00",
+  "bank_account": "5010014471126",
+  "bank_ifsc": "TEST0000101"
+ },
+ "11": {
+  "is_invoice": true,
+  "vendor_name": "Quiet Harbour Furniture",
+  "vendor_gstin": "32ZZZCQ0006A1ZS",
+  "invoice_number": "QH-0088",
+  "invoice_date": "17 Dec 2026",
+  "po_number": "PO-2610",
+  "line_items": [
+   {
+    "description": "Display shelf, teak finish",
+    "quantity": "12",
+    "unit_price": "15000",
+    "amount": "180000"
+   }
+  ],
+  "subtotal": "180000",
+  "tax": "32400.00",
+  "total": "212400.00",
+  "bank_account": null,
+  "bank_ifsc": null
+ },
+ "12": {
+  "is_invoice": true,
+  "vendor_name": "Paper Kite Printworks",
+  "vendor_gstin": "29ZZZCP0009A1ZD",
+  "invoice_number": "PK-310",
+  "invoice_date": "10 Dec 2026",
+  "po_number": null,
+  "line_items": [
+   {
+    "description": "Poster printing, A2",
+    "quantity": "300",
+    "unit_price": "45",
+    "amount": "13500"
+   }
+  ],
+  "subtotal": "13500",
+  "tax": "2430.00",
+  "total": "15930.00",
+  "bank_account": "501009447190",
+  "bank_ifsc": "TEST0000109"
+ },
+ "13": {
+  "is_invoice": true,
+  "vendor_name": "Monsoon Facility Care",
+  "vendor_gstin": "29ZZZCM0005A1ZK",
+  "invoice_number": "MFC-1190",
+  "invoice_date": "22 Dec 2026",
+  "po_number": "PO-2601",
+  "line_items": [
+   {
+    "description": "Deep cleaning, two stores",
+    "quantity": "2",
+    "unit_price": "14000",
+    "amount": "28000"
+   }
+  ],
+  "subtotal": "28000",
+  "tax": "5040.00",
+  "total": "33040.00",
+  "bank_account": "5010054471526",
+  "bank_ifsc": "TEST0000105"
+ },
+ "14": {
+  "is_invoice": true,
+  "vendor_name": "Copperleaf Logistics",
+  "vendor_gstin": "29ZZZCC0003A1ZW",
+  "invoice_number": "CL-7719",
+  "invoice_date": "05/12/2026",
+  "po_number": "PO-2611",
+  "line_items": [
+   {
+    "description": "Return shipments, batch 1",
+    "quantity": "14",
+    "unit_price": "2000",
+    "amount": "28000"
+   }
+  ],
+  "subtotal": "28000",
+  "tax": "5040.00",
+  "total": "33040.00",
+  "bank_account": "5010034471326",
+  "bank_ifsc": "TEST0000103"
+ },
+ "15": {
+  "is_invoice": true,
+  "vendor_name": "Banyan Byte IT Services",
+  "vendor_gstin": "27ZZZCB0004A1Z0",
+  "invoice_number": "BB-2320",
+  "invoice_date": "23 Dec 2026",
+  "po_number": "PO-2613",
+  "line_items": [],
+  "subtotal": "75000",
+  "tax": "13500.00",
+  "total": "88500.00",
+  "bank_account": "5010044471426",
+  "bank_ifsc": "TEST0000104"
+ },
+ "16": {
+  "is_invoice": true,
+  "vendor_name": "Copperleaf Logistics",
+  "vendor_gstin": "29ZZZCC0003A1ZW",
+  "invoice_number": "CL-7750",
+  "invoice_date": "21/12/2026",
+  "po_number": "PO-2611",
+  "line_items": [],
+  "subtotal": null,
+  "tax": null,
+  "total": "29500.00",
+  "bank_account": "5010034471326",
+  "bank_ifsc": "TEST0000103"
+ },
+ "17": {
+  "is_invoice": true,
+  "vendor_name": "Neelkurinji Packaging Pvt Ltd",
+  "vendor_gstin": "29ZZZCN0001A1ZN",
+  "invoice_number": "INV-0440",
+  "invoice_date": null,
+  "po_number": "PO-2612",
+  "line_items": [
+   {
+    "description": "Tissue paper, ream",
+    "quantity": "160",
+    "unit_price": "150",
+    "amount": "24000"
+   }
+  ],
+  "subtotal": "24000",
+  "tax": "4320.00",
+  "total": "28320.00",
+  "bank_account": "5010014471126",
+  "bank_ifsc": "TEST0000101"
+ },
+ "18": {
+  "is_invoice": true,
+  "vendor_name": "Monsoon Facility Care",
+  "vendor_gstin": "29ZZZCM0005A1ZK",
+  "invoice_number": "MFC-1013",
+  "invoice_date": "24 Dec 2026",
+  "po_number": "PO-2607",
+  "line_items": [
+   {
+    "description": "Store cleaning, monthly service",
+    "quantity": "1",
+    "unit_price": "30000",
+    "amount": "30000"
+   }
+  ],
+  "subtotal": "30000",
+  "tax": "5400.00",
+  "total": "35400.00",
+  "bank_account": "5010054471526",
+  "bank_ifsc": "TEST0000105"
+ },
+ "19": {
+  "is_invoice": true,
+  "vendor_name": "Monsoon Facility Care",
+  "vendor_gstin": "29ZZZCM0005A1ZK",
+  "invoice_number": "MFC-1014",
+  "invoice_date": "26 Dec 2026",
+  "po_number": "PO-2607",
+  "line_items": [
+   {
+    "description": "Store cleaning, monthly service",
+    "quantity": "1",
+    "unit_price": "30000",
+    "amount": "30000"
+   }
+  ],
+  "subtotal": "30000",
+  "tax": "5400.00",
+  "total": "35400.00",
+  "bank_account": "5010054471526",
+  "bank_ifsc": "TEST0000105"
+ },
+ "20": {
+  "is_invoice": true,
+  "vendor_name": "Neelkurinji Packaging Pvt Ltd",
+  "vendor_gstin": "07ZZZCX0008A1ZC",
+  "invoice_number": "INV-0442",
+  "invoice_date": "22 Dec 2026",
+  "po_number": "PO-2612",
+  "line_items": [
+   {
+    "description": "Sticker sheets",
+    "quantity": "1000",
+    "unit_price": "12",
+    "amount": "12000"
+   }
+  ],
+  "subtotal": "12000",
+  "tax": "2160.00",
+  "total": "14160.00",
+  "bank_account": "5010014471126",
+  "bank_ifsc": "TEST0000101"
+ },
+ "21": {
+  "is_invoice": true,
+  "vendor_name": "Copperleaf Logistics",
+  "vendor_gstin": "29ZZZCC0003A1ZW",
+  "invoice_number": "CL-7755",
+  "invoice_date": "23/12/2026",
+  "po_number": "PO-2611",
+  "line_items": [
+   {
+    "description": "Return shipments, batch 4",
+    "quantity": "8",
+    "unit_price": "2500",
+    "amount": "20000"
+   }
+  ],
+  "subtotal": "20000",
+  "tax": "3600.00",
+  "total": "23600.00",
+  "bank_account": null,
+  "bank_ifsc": null
+ },
+ "22": {
+  "is_invoice": true,
+  "vendor_name": "Monsoon Facility Care",
+  "vendor_gstin": "29ZZZCM0005A1ZK",
+  "invoice_number": "MFC-1015",
+  "invoice_date": "27 Dec 2026",
+  "po_number": "P.O. 2607",
+  "line_items": [
+   {
+    "description": "Store cleaning, monthly service",
+    "quantity": "1",
+    "unit_price": "30000",
+    "amount": "30000"
+   }
+  ],
+  "subtotal": "30000",
+  "tax": "5400.00",
+  "total": "35400.00",
+  "bank_account": "5010054471526",
+  "bank_ifsc": "TEST0000105"
+ },
+ "23": {
+  "is_invoice": true,
+  "vendor_name": "Copperleaf Logistics",
+  "vendor_gstin": "29ZZZCC0003A1ZW",
+  "invoice_number": "CL-7760",
+  "invoice_date": "05/12/2026",
+  "po_number": "PO-2611",
+  "line_items": [
+   {
+    "description": "Return shipments, batch 2",
+    "quantity": "10",
+    "unit_price": "2500",
+    "amount": "25000"
+   }
+  ],
+  "subtotal": "25000",
+  "tax": "4500.00",
+  "total": "29500.00",
+  "bank_account": "5010034471326",
+  "bank_ifsc": "TEST0000103"
+ },
+ "24": {
+  "is_invoice": true,
+  "vendor_name": "Neelkurinji Packaging Pvt Ltd",
+  "vendor_gstin": "29ZZZCN0001A1ZN",
+  "invoice_number": "INV-0445",
+  "invoice_date": "15 Dec 2028",
+  "po_number": "PO-2612",
+  "line_items": [
+   {
+    "description": "Tissue paper, ream",
+    "quantity": "100",
+    "unit_price": "150",
+    "amount": "15000"
+   }
+  ],
+  "subtotal": "15000",
+  "tax": "2700.00",
+  "total": "17700.00",
+  "bank_account": "5010014471126",
+  "bank_ifsc": "TEST0000101"
+ },
+ "25": {
+  "is_invoice": true,
+  "vendor_name": "Banyan Byte IT Services",
+  "vendor_gstin": "27ZZZCB0004A1Z0",
+  "invoice_number": "BB-2333",
+  "invoice_date": "24 Dec 2026",
+  "po_number": null,
+  "line_items": [
+   {
+    "description": "Laptop maintenance, extra visit",
+    "quantity": "4",
+    "unit_price": "3000",
+    "amount": "12000"
+   }
+  ],
+  "subtotal": "12000",
+  "tax": "2160.00",
+  "total": "14160.00",
+  "bank_account": "776600112233",
+  "bank_ifsc": "TEST0000555"
+ }
+}

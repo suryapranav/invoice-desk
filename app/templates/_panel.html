@@ -1,0 +1,79 @@
+{% set labels = {"vendor_name":"Vendor name","vendor_gstin":"Vendor GSTIN","invoice_number":"Invoice number","invoice_date":"Invoice date","po_number":"PO number","subtotal":"Amount before GST","tax":"GST","total":"Total","bank_account":"Bank account","bank_ifsc":"IFSC"} %}
+{% macro person(do, rule=None) %}<input type="hidden" name="version" value="{{ run.version }}"><input type="hidden" name="do" value="{{ do }}">{% if rule %}<input type="hidden" name="rule" value="{{ rule }}">{% endif %}{% endmacro %}
+{% macro by(id) %}<label for="{{ id }}">Your name</label><input id="{{ id }}" name="by" value="{{ name }}" required maxlength="60">{% endmacro %}
+{% set result = "reject" if person_rejected and closed else run.decision %}
+{% if run.status in ("waiting", "done") %}<span hidden data-stamp="{{ result }}" data-words="{{ {'approve':'Approved','ask':'Query','hold':'On hold','reject':'Rejected'}[result] }}"></span>{% endif %}
+
+{% if run.status == "running" %}<h1 class="verdict">Working through it</h1>
+{% elif run.status == "failed" %}<h1 class="verdict">Not finished</h1><p>Something went wrong on our side, so nothing was decided. Run the invoice again.</p>
+{% elif result == "approve" %}
+  <h1 class="verdict approve">Approved: ready for the payment run</h1>
+  <p>{% if run.overrides %}Every rule passed or was cleared by a named person.{% elif run.touched %}All seven rules passed, using what a person supplied.{% else %}All seven rules passed. No one needed to step in.{% endif %} This app never sends money.</p>
+{% elif person_rejected and closed %}<h1 class="verdict reject">Rejected by a person</h1><p>The reason is in the history below.</p>
+{% elif not o %}
+  <h1 class="verdict ask">Type in what the invoice says</h1><p>{{ stages[1].says }}</p>
+{% else %}
+  {% set main = strict[0] if strict else failed[0] %}
+  <h1 class="verdict {{ result }}">{{ {"ask":"One question before this can move","hold":"Held: a person must check this","reject":"Rejected: already billed"}[result] }}</h1>
+{% endif %}
+
+{% if run.status == "waiting" or (run.status == "done" and result == "reject" and not person_rejected) %}
+<div class="actions">
+  {% for x in strict %}
+  <section class="sheet problem {{ x.leads_to }}">
+    <h2>{{ x.says }}</h2>
+    {% if x.rule == 5 %}{% set f = x.facts %}{% set most = f.after|float %}
+      <div class="bar" role="img" aria-label="Already billed {{ f.already|rupees }}, this invoice {{ f.this|rupees }}, PO {{ f.po_amount|rupees }}">
+        <i class="past" style="width:{{ 100*f.already|float/most }}%"></i><i class="now" style="width:{{ 100*f.this|float/most }}%"></i><b style="left:{{ 100*f.po_amount|float/most }}%"></b></div>
+      <dl class="facts"><div><dt><i class="past"></i>Already billed</dt><dd>{{ f.already|rupees }}</dd></div><div><dt><i class="now"></i>This invoice</dt><dd>{{ f.this|rupees }}</dd></div><div><dt><i class="edge"></i>PO amount</dt><dd>{{ f.po_amount|rupees }}</dd></div><div><dt>Limit used</dt><dd>{{ f.allowed|rupees }} over</dd></div></dl>
+    {% elif x.rule == 6 %}
+      <dl class="facts two"><div><dt>Printed on the invoice</dt><dd>{{ run.reading.bank_account or "none" }}<br>{{ run.reading.bank_ifsc or "" }}</dd></div><div><dt>On our record</dt><dd>{{ o.vendor.bank_account or "none" }}<br>{{ o.vendor.bank_ifsc }}</dd></div></dl>
+    {% elif x.rule == 7 and o.match_of %}{% set m = o.match_of %}
+      <table class="compare"><thead><tr><th></th><th>This invoice</th><th>On record</th></tr></thead><tbody>
+      <tr><th>Number</th><td>{{ run.reading.invoice_number }}</td><td>{% if m.run_id %}<a href="/runs/{{ m.run_id }}">{{ m.invoice_number }}</a>{% else %}{{ m.invoice_number }}{% endif %}</td></tr>
+      <tr><th>Date</th><td>{{ run.reading.invoice_date|day }}</td><td>{{ m.invoice_date|day }}</td></tr>
+      <tr><th>Total</th><td>{{ run.reading.total|rupees }}</td><td>{{ m.total|rupees }}</td></tr>
+      <tr><th>PO</th><td>{{ run.reading.po_number or "none" }}</td><td>{{ m.po_number or "none" }}, {{ {"approved":"approved","ask":"waiting","hold":"on hold"}.get(m.status, m.status) }}</td></tr></tbody></table>
+    {% endif %}
+    {% if o.vendor %}
+    <details {% if result != "reject" and loop.first %}open{% endif %}><summary>{{ {4:"I've checked this vendor",5:"Someone has agreed to the extra",6:"I've called and confirmed the account",7:"This is not a repeat"}.get(x.rule) }}</summary>
+    <form action="/runs/{{ run.id }}/act" method="post">{{ person("clear", x.rule) }}
+      <label for="why{{ x.rule }}">{{ {4:"What did you check?",5:"Who agreed, and why?",6:"Who did you speak to?",7:"How do you know?"}.get(x.rule) }}</label><input id="why{{ x.rule }}" name="why" required maxlength="300">
+      {{ by("by" ~ x.rule) }}<button class="primary">Clear this check</button></form></details>
+    {% else %}<p>Add this vendor to the records before the invoice can move.</p>{% endif %}
+  </section>
+  {% endfor %}
+
+  {% if run.status == "waiting" and (not o or ask_fields) %}
+  <section class="sheet problem ask">
+    {% for x in failed if x.leads_to == "ask" %}<h2>{{ x.says }}</h2>{% endfor %}
+    <form action="/runs/{{ run.id }}/act" method="post">{{ person("answer") }}
+      {% for f in ask_fields %}
+        {% if f == "po_number" and o and o.candidates %}
+        <fieldset><legend>Which PO is this for?</legend>
+          {% for p in o.candidates %}<label class="choice"><input type="radio" name="f_po_number" value="{{ p.po_number }}" required><span><strong>{{ p.po_number }}</strong> {{ p.description }}<small>{{ p.left|rupees }} left of {{ p.amount|rupees }}{% if p.shared %}. Same wording: {{ p.shared|join(", ") }}{% endif %}</small></span></label>{% endfor %}
+          <label class="choice"><input type="radio" name="f_po_number" value="other"><span>Another PO <input name="other_po" aria-label="Other PO number" placeholder="PO-" maxlength="60" onfocus="this.closest('.choice').querySelector('[type=radio]').checked=true"></span></label>
+        </fieldset>
+        {% else %}<label for="f_{{ f }}">{{ labels[f] }}</label><input id="f_{{ f }}" name="f_{{ f }}" value="{{ (run.reading or {}).get(f) or '' }}" maxlength="200" {% if f == "invoice_date" %}placeholder="20/12/2026"{% endif %}>{% endif %}
+      {% endfor %}
+      {{ by("bya") }}<button class="primary">Save and carry on</button></form>
+  </section>
+  {% endif %}
+
+  {% if run.status == "waiting" %}
+  {% if o %}<form class="again" action="/runs/{{ run.id }}/act" method="post">{{ person("recheck") }}<input type="hidden" name="by" value="{{ name }}"><button>Check again</button> <span>Uses the current records and limit.</span></form>{% endif %}
+  <details class="quiet"><summary>Reject this invoice</summary>
+  <form action="/runs/{{ run.id }}/act" method="post">{{ person("reject") }}<label for="whyr">Why?</label><input id="whyr" name="why" required maxlength="300">{{ by("byr") }}<button class="danger">Reject invoice</button></form></details>
+  {% endif %}
+</div>
+{% endif %}
+
+<ol class="ledger stages">
+{% for n, label in STAGES.items() %}{% set s = stages[n] %}
+  <li class="{{ s.state }}"><span class="n">{{ n }}</span><div><strong>{{ label }}</strong>{% if s.says %}<p>{{ s.says }}</p>{% endif %}
+  {% if n == 1 and run.reading and s.state == "done" %}<details><summary>What was read</summary><dl class="read">{% for k, l in labels.items() %}<div><dt>{{ l }}</dt><dd>{{ run.reading.get(k) or "not printed" }}</dd></div>{% endfor %}{% for i in run.reading.line_items %}<div><dt>Line {{ loop.index }}</dt><dd>{{ i.description }}{% if i.amount %}, {{ i.amount|rupees }}{% endif %}</dd></div>{% endfor %}</dl></details>{% endif %}
+  {% if n == 4 and o and s.state != "todo" %}<ul class="rules">{% for x in o.results %}<li class="{{ x.status }}"><span class="mark" aria-label="{{ {'pass':'Passed','fail':'Failed','skip':'Not checked','cleared':'Cleared by a person'}[x.status] }}"></span><div><b>{{ RULES[x.rule] }}</b><span>{{ x.says }}</span></div></li>{% endfor %}</ul>{% endif %}
+  </div></li>
+{% endfor %}
+</ol>
+{% if run.status in ("waiting","done") %}<details class="quiet"><summary>Full history</summary><ol class="history">{% for e in events %}<li><time>{{ e.t }}</time><span>{% if e.who %}<b>{{ e.who }}</b> {% endif %}{% if e.stage %}{{ STAGES[e.stage] }}: {% endif %}{{ e.says }}</span></li>{% endfor %}</ol>{% if run.limit_pct is not none %}<p>Overbilling limit used: {{ run.limit_pct.normalize()|string|replace("E+1","0")|replace("E+2","00") }}% or {{ run.limit_amount|rupees }}, whichever is lower.</p>{% endif %}</details>{% endif %}

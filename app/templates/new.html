@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="cols start">
+<section>
+  <h1>Drop in an invoice.<br>Get a decision you can check.</h1>
+  <p class="lead">AI reads the page. Seven written rules decide. If something needs a person, you get one clear question.</p>
+  {% if problem %}<p class="notice bad" role="alert">{{ problem }}</p>{% endif %}
+  <form action="/runs" method="post" enctype="multipart/form-data" class="sheet drop" id="drop">
+    <label for="file"><strong>Choose an invoice PDF</strong><span id="picked">or drop it here. One invoice, up to 5 pages.</span></label>
+    <input type="file" name="file" id="file" accept="application/pdf,.pdf">
+    <button class="primary">Run invoice</button>
+  </form>
+</section>
+<section>
+  <h2>Try a test invoice</h2>
+  <form action="/runs" method="post">
+  <ul class="ledger picks">
+    {% for c in featured %}
+    <li><button name="sample" value="{{ c.id }}"><span class="n">{{ loop.index }}</span><span><strong>{{ c.title }}</strong><small>{{ c.why }}</small></span><span class="run">Run</span></button></li>
+    {% endfor %}
+  </ul>
+  <label class="tick"><input type="checkbox" name="fresh" value="1"> Read again with AI, even if this file was read before</label>
+  <details><summary>{{ more|length }} more test invoices</summary>
+  <ul class="ledger picks">
+    {% for c in more %}
+    <li><button name="sample" value="{{ c.id }}"><span class="n">{{ c.id|int }}</span><span><strong>{{ c.title }}</strong><small>{{ c.why }}</small></span><span class="run">Run</span></button></li>
+    {% endfor %}
+  </ul></details>
+  </form>
+  <form action="/runs" method="post">{% for c in featured %}<input type="hidden" name="sample" value="{{ c.id }}">{% endfor %}<button>Run all five</button></form>
+</section>
+</div>
+{% endblock %}
+{% block script %}<script>
+const d=document.getElementById('drop'),f=document.getElementById('file'),p=document.getElementById('picked');
+f.onchange=()=>{if(f.files[0])p.textContent=f.files[0].name};
+['dragover','dragleave','drop'].forEach(e=>d.addEventListener(e,x=>{x.preventDefault();d.classList.toggle('over',e==='dragover')}));
+d.addEventListener('drop',x=>{if(x.dataTransfer.files.length){f.files=x.dataTransfer.files;f.onchange()}});
+</script>{% endblock %}
